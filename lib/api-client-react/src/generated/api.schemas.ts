@@ -13,6 +13,7 @@ export interface AccessRequest {
   id: number;
   email: string;
   status: string;
+  tokenBalance: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -21,8 +22,29 @@ export interface AccessRequestInput {
   email: string;
 }
 
+export interface CreditInput {
+  amount: number;
+}
+
 export interface ErrorResponse {
   error: string;
+}
+
+export interface MarketQuote {
+  price: number;
+  change: number;
+  changePercent: number;
+  volume: number;
+  marketCap: number;
+  bid: number;
+  ask: number;
+  dayLow: number;
+  dayHigh: number;
+  weekHigh52: number;
+  weekLow52: number;
+  avgVolume30d: number;
+  sharesOut: number;
+  timestamp: string;
 }
 
 export type ListAccessRequestsParams = {

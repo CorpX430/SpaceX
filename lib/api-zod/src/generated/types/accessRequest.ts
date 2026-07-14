@@ -10,6 +10,7 @@ export interface AccessRequest {
   id: number;
   email: string;
   status: string;
+  tokenBalance: number;
   createdAt: Date;
   updatedAt: Date;
 }

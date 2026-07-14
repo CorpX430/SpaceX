@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPCX Market</title>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+<div class="logo">
+<h1>SPCX MARKET</h1>
+</div>
+
+<nav>
+<a href="#">Sign In</a>
+</nav>
+
+</header>
+
+<!-- LANDING PAGE -->
+
+<section id="landing">
+
+<h2>Sign Up For SpaceX Investor Access</h2>
+
+<form>
+
+<input type="text" placeholder="Full Name">
+
+<input type="email" placeholder="Enter Your Email Address">
+
+<button>Submit</button>
+
+</form>
+
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+
+<h4>Investor FAQ</h4>
+
+<h2>Frequently Asked Questions</h2>
+
+<details>
+<summary>What is SPCX?</summary>
+<p></p>
+</details>
+
+<details>
+<summary>Who is eligible to participate?</summary>
+<p></p>
+</details>
+
+<details>
+<summary>How do I place an order?</summary>
+<p></p>
+</details>
+
+</section>
+
+<!-- SIDEBAR -->
+
+<aside>
+
+<img alt="SpaceX Logo">
+
+<ul>
+
+<li>Overview</li>
+
+<li>Orders</li>
+
+<li>Updates</li>
+
+<li>Management</li>
+
+<li>Support</li>
+
+<li>Settings</li>
+
+</ul>
+
+<button>Sign Out</button>
+
+</aside>
+
+<!-- DASHBOARD -->
+
+<main>
+
+<header>
+
+<button>☰</button>
+
+<button>🔔</button>
+
+</header>
+
+<!-- STOCK CARD -->
+
+<section>
+
+<h1>SpaceX</h1>
+
+<p>SPCX • NASDAQ • USD</p>
+
+<h2>$147.62</h2>
+
+<p>-$1.86 (-1.24%) Today</p>
+
+<div>
+
+<button>Live</button>
+
+<button>1D</button>
+
+<button>1W</button>
+
+<button>1M</button>
+
+<button>3M</button>
+
+<button>1Y</button>
+
+<button>5Y</button>
+
+</div>
+
+<div id="chart"></div>
+
+</section>
+
+<!-- MARKET STATS -->
+
+<section>
+
+<h2>Key Market Stats</h2>
+
+<div>24h Volume</div>
+
+<div>Market Cap</div>
+
+<div>Bid</div>
+
+<div>Ask</div>
+
+<div>Day Range</div>
+
+<div>52W High</div>
+
+<div>52W Low</div>
+
+<div>P/E Ratio</div>
+
+<div>Average Volume</div>
+
+<div>Shares Outstanding</div>
+
+</section>
+
+<!-- HOLDINGS -->
+
+<section>
+
+<h2>Your Holdings</h2>
+
+<p>0 Shares</p>
+
+<p>$0.00</p>
+
+</section>
+
+</main>
+
+<!-- PROFILE -->
+
+<section id="profile">
+
+<div>
+
+<div class="avatar"></div>
+
+<h2>John</h2>
+
+<p>User ID</p>
+
+</div>
+
+<section>
+
+<h3>Account Information</h3>
+
+<ul>
+
+<li>Full Name</li>
+
+<li>Email Address</li>
+
+<li>Phone Number</li>
+
+<li>User ID</li>
+
+<li>Member Since</li>
+
+</ul>
+
+</section>
+
+<section>
+
+<h3>Security & Preferences</h3>
+
+<ul>
+
+<li>Sign In Method</li>
+
+<li>Session</li>
+
+</ul>
+
+</section>
+
+</section>
+
+<!-- ORDERS -->
+
+<section id="orders">
+
+<h2>Orders</h2>
+
+<div class="order-card"></div>
+
+<div class="order-card"></div>
+
+<div class="order-card"></div>
+
+</section>
+
+<!-- INVESTOR UPDATES -->
+
+<section id="updates">
+
+<header>
+
+<h2>Investor Updates</h2>
+
+<button>Contact Us</button>
+
+</header>
+
+<nav>
+
+<button>Releases</button>
+
+<button>@SpaceX</button>
+
+</nav>
+
+<article>
+
+<h3>SpaceX Announces Pricing of $25 Billion Inaugural Bond Issuance</h3>
+
+<p>Date</p>
+
+<p>Description...</p>
+
+<a href="#">Learn More</a>
+
+<a href="#">Download</a>
+
+</article>
+
+<article>
+
+<h3>Space Exploration Technologies Corp. Announces Inaugural Bond Issuance</h3>
+
+<p>Date</p>
+
+<p>Description...</p>
+
+<a href="#">Learn More</a>
+
+<a href="#">Download</a>
+
+</article>
+
+<article>
+
+<h3>SpaceX Completes $2 Billion Equity Offering</h3>
+
+<p>Date</p>
+
+<p>Description...</p>
+
+<a href="#">Learn More</a>
+
+<a href="#">Download</a>
+
+</article>
+
+</section>
+
+<!-- SUPPORT -->
+
+<section id="support">
+
+<header>
+
+<img alt="Support Agent">
+
+<h2>Live Support</h2>
+
+<p>Online</p>
+
+</header>
+
+<div class="messages">
+
+<div class="message">
+
+<p>Hi there!</p>
+
+<p>Thanks for reaching out to SPCX Support.</p>
+
+<p>How can we assist you today?</p>
+
+</div>
+
+</div>
+
+<div class="quick-buttons">
+
+<button>Account</button>
+
+<button>Orders</button>
+
+<button>Payments</button>
+
+</div>
+
+<form>
+
+<input placeholder="Type your message">
+
+<button>Send</button>
+
+</form>
+
+</section>
+
+<!-- PAYMENT METHOD -->
+
+<section id="payment-method">
+
+<h2>Payment Method</h2>
+
+<form>
+
+<label>
+
+<input type="radio" name="payment">
+
+Debit / Credit Card
+
+</label>
+
+<label>
+
+<input type="radio" name="payment">
+
+Crypto Wallet
+
+</label>
+
+<button>Continue</button>
+
+</form>
+
+</section>
+
+<!-- CARD PAYMENT -->
+
+<section id="card-payment">
+
+<h2>Pay with Card</h2>
+
+<form>
+
+<input placeholder="Cardholder Name">
+
+<input placeholder="Card Number">
+
+<input placeholder="MM / YY">
+
+<input placeholder="CVV">
+
+<input placeholder="Billing ZIP Code">
+
+<button>Pay Now</button>
+
+</form>
+
+<p>256-bit encrypted · SIPC protected</p>
+
+</section>
+
+</body>
+</html>

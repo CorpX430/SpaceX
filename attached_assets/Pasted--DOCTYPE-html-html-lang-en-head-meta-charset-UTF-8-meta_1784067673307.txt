@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceX • SPCX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .stock-chart {
+            height: 280px;
+            background: linear-gradient(to bottom, rgba(255, 60, 60, 0.15), transparent);
+            position: relative;
+        }
+        
+        .chart-line {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, #ef4444, #f87171);
+            box-shadow: 0 0 15px #ef4444;
+        }
+        
+        .price-drop {
+            position: absolute;
+            bottom: 0;
+            right: 40px;
+            width: 3px;
+            height: 120px;
+            background: #ef4444;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen pb-20">
+    <!-- Status Bar -->
+    <div class="bg-black flex items-center justify-between px-6 pt-3 text-sm">
+        <div>4:51</div>
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-signal"></i>
+            <i class="fa-solid fa-wifi"></i>
+            <div class="flex items-center gap-1">
+                <span>92%</span>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-800">
+        <button class="text-2xl">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="text-xl font-semibold tracking-tighter">SpaceX</div>
+        <button class="text-2xl">
+            <i class="fa-solid fa-bell"></i>
+        </button>
+    </div>
+
+    <!-- Ticker -->
+    <div class="px-6 pt-4">
+        <div class="flex items-center gap-2 text-sm text-gray-400">
+            <span class="font-semibold text-white">SPCX</span>
+            <span>• NASDAQ • USD</span>
+        </div>
+        
+        <div class="flex items-end gap-3 mt-2">
+            <div class="text-6xl font-semibold tracking-tighter">$147.62</div>
+        </div>
+        
+        <div class="flex items-center gap-2 text-red-500 mt-1">
+            <span class="text-xl">▼</span>
+            <span class="font-medium">$1.86 (1.24%)</span>
+            <span class="text-gray-400">Today</span>
+        </div>
+    </div>
+
+    <!-- Timeframe Tabs -->
+    <div class="px-6 mt-6 overflow-x-auto">
+        <div class="flex gap-6 text-sm whitespace-nowrap border-b border-gray-800 pb-4">
+            <div class="flex items-center gap-1 text-emerald-400 font-medium">
+                <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                Live
+            </div>
+            <div class="text-gray-400 hover:text-gray-300 cursor-pointer">1D</div>
+            <div class="text-gray-400 hover:text-gray-300 cursor-pointer">1W</div>
+            <div class="text-gray-400 hover:text-gray-300 cursor-pointer">1M</div>
+            <div class="text-gray-400 hover:text-gray-300 cursor-pointer">3M</div>
+            <div class="text-gray-400 hover:text-gray-300 cursor-pointer">1Y</div>
+            <div class="text-gray-400 hover:text-gray-300 cursor-pointer">5Y</div>
+        </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="stock-chart mx-6 mt-2 rounded-2xl overflow-hidden border border-gray-800 relative">
+        <!-- Simulated chart line -->
+        <svg width="100%" height="100%" class="absolute inset-0" preserveAspectRatio="none">
+            <polyline 
+                points="20,200 80,160 140,170 200,190 280,165 350,175 420,140 480,155 550,190 620,130 680,145 750,160 820,120 880,135 950,20" 
+                fill="none" 
+                stroke="#ef4444" 
+                stroke-width="3" 
+                stroke-linecap="round"/>
+        </svg>
+        
+        <!-- Price drop indicator -->
+        <div class="price-drop right-12"></div>
+        
+        <!-- Chart glow overlay -->
+        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black via-black to-transparent"></div>
+    </div>
+
+    <!-- Key Market Stats -->
+    <div class="px-6 mt-8">
+        <h2 class="text-lg font-semibold mb-4">Key Market Stats</h2>
+        
+        <div class="grid grid-cols-2 gap-4 text-sm">
+            <!-- Row 1 -->
+            <div class="bg-zinc-950 rounded-2xl p-4">
+                <div class="text-gray-400 text-xs">24h Vol</div>
+                <div class="font-semibold mt-1">25.69M</div>
+            </div>
+            <div class="bg-zinc-950 rounded-2xl p-4">
+                <div class="text-gray-400 text-xs">Mkt Cap</div>
+                <div class="font-semibold mt-1">$1.92T</div>
+            </div>
+            
+            <!-- Row 2 -->
+            <div class="bg-zinc-950 rounded-2xl p-4">
+                <div class="text-gray-400 text-xs">Bid</div>
+                <div class="font-semibold mt-1">$147.63</div>
+            </div>
+            <div class="bg-zinc-950 rounded-2xl p-4">
+                <div class="text-gray-400 text-xs">Ask</div>
+                <div class="font-semibold mt-1">$147.72</div>
+            </div>
+            
+            <!-- Row 3 -->
+            <div class="bg-zinc-950 rounded-2xl p-4">
+                <div class="text-gray-400 text-xs">Day Range</div>
+                <div class="font-semibold mt-1">$147.36 – $158.93</div>
+            </div>
+            <div class="bg-zinc-950 rounded-2xl p-4">
+                <div class="text-gray-400 text-xs">52W High</div>
+                <div class="font-semibold mt-1">$178.45</div>
+            </div>
+            
+            <!-- Row 4 -->
+            <div class="bg-zinc-950 rounded-2xl p-4">
+                <div class="text-gray-400 text-xs">52W Low</div>
+                <div class="font-semibold mt-1">$135.00</div>
+            </div>
+            <div class="bg-zinc-950 rounded-2xl p-4">
+                <div class="text-gray-400 text-xs">P/E Ratio</div>
+                <div class="font-semibold mt-1">—</div>
+            </div>
+            
+            <!-- Row 5 -->
+            <div class="bg-zinc-950 rounded-2xl p-4">
+                <div class="text-gray-400 text-xs">Avg Vol (30D)</div>
+                <div class="font-semibold mt-1">25.69M</div>
+            </div>
+            <div class="bg-zinc-950 rounded-2xl p-4">
+                <div class="text-gray-400 text-xs">Shares Out</div>
+                <div class="font-semibold mt-1">13.00B</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Your

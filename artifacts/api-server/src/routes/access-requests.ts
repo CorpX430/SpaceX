@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { db, accessRequestsTable } from "@workspace/db";
 import { sendApprovalEmail } from "../lib/mailer";
 
@@ -115,6 +115,45 @@ router.patch("/access-requests/:id/decline", async (req, res): Promise<void> => 
     .returning();
 
   req.log.info({ id, email: updated.email }, "Access request declined");
+  res.json(updated);
+});
+
+// PATCH /access-requests/:id/credit — manually credit SPCX tokens to user
+router.patch("/access-requests/:id/credit", async (req, res): Promise<void> => {
+  const raw = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+  const id = parseInt(raw, 10);
+
+  if (isNaN(id)) {
+    res.status(400).json({ error: "Invalid id." });
+    return;
+  }
+
+  const { amount } = req.body as { amount?: unknown };
+  const parsedAmount = typeof amount === "number" ? amount : parseInt(String(amount ?? ""), 10);
+
+  if (isNaN(parsedAmount) || parsedAmount <= 0) {
+    res.status(400).json({ error: "Amount must be a positive integer." });
+    return;
+  }
+
+  const existing = await db
+    .select()
+    .from(accessRequestsTable)
+    .where(eq(accessRequestsTable.id, id))
+    .limit(1);
+
+  if (existing.length === 0) {
+    res.status(404).json({ error: "Access request not found." });
+    return;
+  }
+
+  const [updated] = await db
+    .update(accessRequestsTable)
+    .set({ tokenBalance: sql`${accessRequestsTable.tokenBalance} + ${parsedAmount}` })
+    .where(eq(accessRequestsTable.id, id))
+    .returning();
+
+  req.log.info({ id, email: updated.email, amount: parsedAmount }, "Tokens credited");
   res.json(updated);
 });
 

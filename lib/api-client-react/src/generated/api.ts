@@ -22,9 +22,11 @@ import type {
 import type {
   AccessRequest,
   AccessRequestInput,
+  CreditInput,
   ErrorResponse,
   HealthStatus,
-  ListAccessRequestsParams
+  ListAccessRequestsParams,
+  MarketQuote
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -428,4 +430,153 @@ export const useDeclineAccessRequest = <TError = ErrorType<ErrorResponse>,
       > => {
       return useMutation(getDeclineAccessRequestMutationOptions(options));
     }
+
+export const getCreditAccessRequestUrl = (id: number,) => {
+
+
+
+
+  return `/api/access-requests/${id}/credit`
+}
+
+/**
+ * @summary Manually credit SPCX tokens to a user
+ */
+export const creditAccessRequest = async (id: number,
+    creditInput: CreditInput, options?: RequestInit): Promise<AccessRequest> => {
+
+  return customFetch<AccessRequest>(getCreditAccessRequestUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(creditInput)
+  }
+);}
+
+
+
+
+
+export const getCreditAccessRequestMutationOptions = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof creditAccessRequest>>, TError,{id: number;data: BodyType<CreditInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof creditAccessRequest>>, TError,{id: number;data: BodyType<CreditInput>}, TContext> => {
+
+const mutationKey = ['creditAccessRequest'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof creditAccessRequest>>, {id: number;data: BodyType<CreditInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  creditAccessRequest(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreditAccessRequestMutationResult = NonNullable<Awaited<ReturnType<typeof creditAccessRequest>>>
+    export type CreditAccessRequestMutationBody = BodyType<CreditInput>
+    export type CreditAccessRequestMutationError = ErrorType<ErrorResponse>
+
+    /**
+ * @summary Manually credit SPCX tokens to a user
+ */
+export const useCreditAccessRequest = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof creditAccessRequest>>, TError,{id: number;data: BodyType<CreditInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof creditAccessRequest>>,
+        TError,
+        {id: number;data: BodyType<CreditInput>},
+        TContext
+      > => {
+      return useMutation(getCreditAccessRequestMutationOptions(options));
+    }
+
+export const getGetSpcxQuoteUrl = () => {
+
+
+
+
+  return `/api/market/spcx`
+}
+
+/**
+ * @summary Get live SPCX IPO token market quote
+ */
+export const getSpcxQuote = async ( options?: RequestInit): Promise<MarketQuote> => {
+
+  return customFetch<MarketQuote>(getGetSpcxQuoteUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetSpcxQuoteQueryKey = () => {
+    return [
+    `/api/market/spcx`
+    ] as const;
+    }
+
+
+export const getGetSpcxQuoteQueryOptions = <TData = Awaited<ReturnType<typeof getSpcxQuote>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getSpcxQuote>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetSpcxQuoteQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSpcxQuote>>> = ({ signal }) => getSpcxQuote({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSpcxQuote>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetSpcxQuoteQueryResult = NonNullable<Awaited<ReturnType<typeof getSpcxQuote>>>
+export type GetSpcxQuoteQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get live SPCX IPO token market quote
+ */
+
+export function useGetSpcxQuote<TData = Awaited<ReturnType<typeof getSpcxQuote>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getSpcxQuote>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetSpcxQuoteQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 

@@ -28,6 +28,7 @@ export const CreateAccessRequestResponse = zod.object({
   "id": zod.number(),
   "email": zod.string(),
   "status": zod.string(),
+  "tokenBalance": zod.number(),
   "createdAt": zod.coerce.date(),
   "updatedAt": zod.coerce.date()
 })
@@ -44,6 +45,7 @@ export const ListAccessRequestsResponseItem = zod.object({
   "id": zod.number(),
   "email": zod.string(),
   "status": zod.string(),
+  "tokenBalance": zod.number(),
   "createdAt": zod.coerce.date(),
   "updatedAt": zod.coerce.date()
 })
@@ -61,6 +63,7 @@ export const ApproveAccessRequestResponse = zod.object({
   "id": zod.number(),
   "email": zod.string(),
   "status": zod.string(),
+  "tokenBalance": zod.number(),
   "createdAt": zod.coerce.date(),
   "updatedAt": zod.coerce.date()
 })
@@ -77,8 +80,51 @@ export const DeclineAccessRequestResponse = zod.object({
   "id": zod.number(),
   "email": zod.string(),
   "status": zod.string(),
+  "tokenBalance": zod.number(),
   "createdAt": zod.coerce.date(),
   "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Manually credit SPCX tokens to a user
+ */
+export const CreditAccessRequestParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const CreditAccessRequestBody = zod.object({
+  "amount": zod.number()
+})
+
+export const CreditAccessRequestResponse = zod.object({
+  "id": zod.number(),
+  "email": zod.string(),
+  "status": zod.string(),
+  "tokenBalance": zod.number(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Get live SPCX IPO token market quote
+ */
+export const GetSpcxQuoteResponse = zod.object({
+  "price": zod.number(),
+  "change": zod.number(),
+  "changePercent": zod.number(),
+  "volume": zod.number(),
+  "marketCap": zod.number(),
+  "bid": zod.number(),
+  "ask": zod.number(),
+  "dayLow": zod.number(),
+  "dayHigh": zod.number(),
+  "weekHigh52": zod.number(),
+  "weekLow52": zod.number(),
+  "avgVolume30d": zod.number(),
+  "sharesOut": zod.number(),
+  "timestamp": zod.coerce.date()
 })
 
 
