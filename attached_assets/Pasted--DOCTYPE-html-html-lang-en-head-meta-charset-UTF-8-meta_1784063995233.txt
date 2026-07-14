@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPCX Market - Investor Relations</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <!-- Background Video/Image -->
+        <div class="hero-background">
+            <video autoplay muted loop playsinline>
+                <source src="assets/videos/falcon-launch.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- Dark Overlay -->
+        <div class="overlay"></div>
+
+        <!-- Header -->
+        <header class="navbar">
+
+            <div class="logo">
+                <a href="/">
+                    <h2>SPCX MARKET<span>, inc</span></h2>
+                </a>
+            </div>
+
+            <nav class="nav-links">
+                <a href="signin.html">
+                    <svg class="user-icon"></svg>
+                    SIGN IN
+                </a>
+            </nav>
+
+        </header>
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+
+            <h1>
+                INVESTOR <br>
+                RELATIONS
+            </h1>
+
+            <p>Now Trading · SPCX</p>
+
+            <div class="hero-buttons">
+
+                <a href="prospectus.html" class="btn">
+                    PROSPECTUS
+                </a>
+
+                <a href="announcement.html" class="btn">
+                    ANNOUNCEMENT
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Latest News -->
+    <section class="latest-news">
+
+        <div class="container">
+
+            <h2>Latest Announcements</h2>
+
+            <div class="news-grid">
+
+                <article class="news-card"></article>
+
+                <article class="news-card"></article>
+
+                <article class="news-card"></article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Stock Information -->
+    <section class="market-data">
+
+        <div class="container">
+
+            <h2>SPCX Market Data</h2>
+
+            <div class="stock-grid">
+
+                <div class="stock-card">
+                    Current Price
+                </div>
+
+                <div class="stock-card">
+                    Market Cap
+                </div>
+
+                <div class="stock-card">
+                    Day Change
+                </div>
+
+                <div class="stock-card">
+                    Volume
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Investor Resources -->
+    <section class="investor-resources">
+
+        <div class="container">
+
+            <h2>Investor Resources</h2>
+
+            <div class="resources-grid">
+
+                <a href="#">Financial Reports</a>
+
+                <a href="#">SEC Filings</a>
+
+                <a href="#">Annual Reports</a>
+
+                <a href="#">Governance</a>
+
+                <a href="#">Press Releases</a>
+
+                <a href="#">Events</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="container">
+
+            <p>© 2026 SPCX Market, Inc. All Rights Reserved.</p>
+
+            <div class="footer-links">
+
+                <a href="#">Privacy</a>
+
+                <a href="#">Terms</a>
+
+                <a href="#">Contact</a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
