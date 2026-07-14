@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceX SPCX Login</title>
+</head>
+<body>
+
+    <!-- Background -->
+    <div class="background">
+        <div class="planet"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="login-page">
+
+        <!-- Logo Section -->
+        <section class="logo-section">
+            <img src="images/spacex-logo.svg" alt="SpaceX Logo">
+
+            <div class="market-status">
+                <span class="ticker">SPCX</span>
+                <span class="divider">|</span>
+                <span class="status">
+                    <span class="dot"></span>
+                    OPEN
+                </span>
+            </div>
+        </section>
+
+        <!-- Sign In -->
+        <section class="signin-section">
+
+            <h1>SIGN IN</h1>
+
+            <p>Access your brokerage account.</p>
+
+            <!-- Email Form -->
+            <form>
+
+                <div class="email-group">
+
+                    <div class="email-input">
+
+                        <span class="icon">
+                            📧
+                        </span>
+
+                        <input
+                            type="email"
+                            placeholder="Email address"
+                        >
+
+                    </div>
+
+                    <button type="submit">
+                        CONTINUE →
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- Passkey -->
+            <button class="passkey-btn">
+                🔑 SIGN IN WITH PASSKEY
+            </button>
+
+        </section>
+
+        <!-- Request Access -->
+        <section class="request-access">
+
+            <a href="#">
+                Request Access →
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- Bottom Landscape -->
+    <footer class="hero-footer">
+
+        <div class="beam-light"></div>
+
+        <div class="mountains"></div>
+
+    </footer>
+
+</body>
+</html>
