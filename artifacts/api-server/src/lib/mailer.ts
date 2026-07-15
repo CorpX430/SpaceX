@@ -1,6 +1,10 @@
 import nodemailer from "nodemailer";
 import { logger } from "./logger";
 
+// Deployed app URL — used in email links
+const APP_URL =
+  process.env.APP_URL ?? "https://spacexiripolive.markport1.replit.app";
+
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: Number(process.env.SMTP_PORT ?? 465),
@@ -11,9 +15,20 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+/** Verify SMTP connection on startup — logs result but never throws. */
+export async function verifySmtp(): Promise<void> {
+  try {
+    await transporter.verify();
+    logger.info("SMTP connection verified — email delivery is active");
+  } catch (err) {
+    logger.error({ err }, "SMTP verification failed — approval emails will not send");
+  }
+}
+
 export async function sendApprovalEmail(email: string, name?: string): Promise<void> {
   const from = process.env.SMTP_FROM ?? process.env.SMTP_USER;
   const greeting = name ? `Hello, ${name}` : "Hello";
+  const signinUrl = `${APP_URL}/signin`;
 
   try {
     await transporter.sendMail({
@@ -33,8 +48,8 @@ export async function sendApprovalEmail(email: string, name?: string): Promise<v
             <tr>
               <td align="center" style="padding:60px 20px;">
                 <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
-                  
-                  <!-- Logo area -->
+
+                  <!-- Logo -->
                   <tr>
                     <td align="center" style="padding-bottom:40px;">
                       <p style="color:#fff;font-size:22px;font-weight:700;letter-spacing:6px;margin:0;text-transform:uppercase;">SPCX MARKET</p>
@@ -43,11 +58,7 @@ export async function sendApprovalEmail(email: string, name?: string): Promise<v
                   </tr>
 
                   <!-- Divider -->
-                  <tr>
-                    <td style="padding-bottom:40px;">
-                      <hr style="border:none;border-top:1px solid #222;margin:0;">
-                    </td>
-                  </tr>
+                  <tr><td style="padding-bottom:40px;"><hr style="border:none;border-top:1px solid #222;margin:0;"></td></tr>
 
                   <!-- Headline -->
                   <tr>
@@ -77,13 +88,13 @@ export async function sendApprovalEmail(email: string, name?: string): Promise<v
                   <!-- CTA Button -->
                   <tr>
                     <td align="center" style="padding-bottom:48px;">
-                      <a href="https://spcxipo.live/signin" style="display:inline-block;background:transparent;border:1px solid #f97316;color:#f97316;font-size:12px;font-weight:700;letter-spacing:3px;padding:14px 36px;text-decoration:none;text-transform:uppercase;">
+                      <a href="${signinUrl}" style="display:inline-block;background:transparent;border:1px solid #f97316;color:#f97316;font-size:12px;font-weight:700;letter-spacing:3px;padding:14px 36px;text-decoration:none;text-transform:uppercase;">
                         SIGN IN NOW →
                       </a>
                     </td>
                   </tr>
 
-                  <!-- What's next box -->
+                  <!-- What's next -->
                   <tr>
                     <td style="padding-bottom:40px;">
                       <table width="100%" cellpadding="0" cellspacing="0" style="background:#111;border:1px solid #222;">
@@ -91,8 +102,8 @@ export async function sendApprovalEmail(email: string, name?: string): Promise<v
                           <td style="padding:24px;">
                             <p style="color:#f97316;font-size:10px;letter-spacing:3px;text-transform:uppercase;margin:0 0 12px 0;">WHAT'S NEXT</p>
                             <p style="color:#ccc;font-size:13px;line-height:1.8;margin:0;">
-                              ① Sign in with your email at <a href="https://spcxipo.live/signin" style="color:#f97316;text-decoration:none;">spcxipo.live/signin</a><br>
-                              ② Add a passkey for fast, secure access<br>
+                              ① Sign in with your email at <a href="${signinUrl}" style="color:#f97316;text-decoration:none;">${APP_URL.replace("https://", "")}/signin</a><br>
+                              ② Add a passkey for fast, secure access in Settings<br>
                               ③ View live SPCX market data on your dashboard<br>
                               ④ Deposit funds to start investing
                             </p>
@@ -103,11 +114,7 @@ export async function sendApprovalEmail(email: string, name?: string): Promise<v
                   </tr>
 
                   <!-- Divider -->
-                  <tr>
-                    <td style="padding-bottom:32px;">
-                      <hr style="border:none;border-top:1px solid #222;margin:0;">
-                    </td>
-                  </tr>
+                  <tr><td style="padding-bottom:32px;"><hr style="border:none;border-top:1px solid #222;margin:0;"></td></tr>
 
                   <!-- Footer -->
                   <tr>

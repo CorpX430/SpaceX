@@ -119,7 +119,7 @@ export default function Dashboard() {
             LIVE
             <span className="text-white/20 ml-2">NASDAQ</span>
           </div>
-          {/* User actions — no admin link visible here */}
+          {/* User account controls */}
           <div className="flex items-center gap-3">
             {user ? (
               <>
