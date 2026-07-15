@@ -9,6 +9,8 @@
 export interface AccessRequest {
   id: number;
   email: string;
+  name?: string | null;
+  phone?: string | null;
   status: string;
   tokenBalance: number;
   createdAt: Date;

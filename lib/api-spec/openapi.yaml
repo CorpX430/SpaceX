@@ -1,6 +1,5 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
   description: API specification
@@ -14,13 +13,16 @@ tags:
     description: Investor access request operations
   - name: market
     description: Live market data operations
+  - name: support
+    description: AI-powered investor support chat
+  - name: crypto-addresses
+    description: Deposit crypto wallet addresses
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -78,6 +80,37 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/AccessRequest"
+
+  /access-requests/login:
+    post:
+      operationId: loginAccessRequest
+      tags: [access-requests]
+      summary: Sign in with email (approved users only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Signed in successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccessRequest"
+        "403":
+          description: Access pending or declined
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginErrorResponse"
+        "404":
+          description: Email not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 
   /access-requests/{id}/approve:
     patch:
@@ -166,6 +199,43 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
 
+  /access-requests/{id}/profile:
+    patch:
+      operationId: updateProfile
+      tags: [access-requests]
+      summary: Update user profile (name, email, phone)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProfileUpdateInput"
+      responses:
+        "200":
+          description: Profile updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccessRequest"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
   /market/spcx:
     get:
       operationId: getSpcxQuote
@@ -179,6 +249,77 @@ paths:
               schema:
                 $ref: "#/components/schemas/MarketQuote"
 
+  /support/chat:
+    post:
+      operationId: sendSupportMessage
+      tags: [support]
+      summary: Send a message to the AI support bot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+      responses:
+        "200":
+          description: AI reply
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /crypto-addresses:
+    get:
+      operationId: listCryptoAddresses
+      tags: [crypto-addresses]
+      summary: List deposit crypto wallet addresses
+      responses:
+        "200":
+          description: List of addresses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CryptoAddress"
+
+  /crypto-addresses/{id}:
+    patch:
+      operationId: updateCryptoAddress
+      tags: [crypto-addresses]
+      summary: Update a deposit address (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CryptoAddressUpdate"
+      responses:
+        "200":
+          description: Address updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CryptoAddress"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -186,8 +327,7 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
     AccessRequest:
       type: object
@@ -196,6 +336,12 @@ components:
           type: integer
         email:
           type: string
+        name:
+          type: string
+          nullable: true
+        phone:
+          type: string
+          nullable: true
         status:
           type: string
         tokenBalance:
@@ -206,37 +352,58 @@ components:
         updatedAt:
           type: string
           format: date-time
-      required:
-        - id
-        - email
-        - status
-        - tokenBalance
-        - createdAt
-        - updatedAt
+      required: [id, email, status, tokenBalance, createdAt, updatedAt]
 
     AccessRequestInput:
       type: object
       properties:
         email:
           type: string
-      required:
-        - email
+        name:
+          type: string
+        phone:
+          type: string
+      required: [email]
+
+    LoginInput:
+      type: object
+      properties:
+        email:
+          type: string
+      required: [email]
+
+    LoginErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        status:
+          type: string
+      required: [error, status]
+
+    ProfileUpdateInput:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
 
     CreditInput:
       type: object
       properties:
         amount:
           type: integer
-      required:
-        - amount
+      required: [amount]
 
     ErrorResponse:
       type: object
       properties:
         error:
           type: string
-      required:
-        - error
+      required: [error]
 
     MarketQuote:
       type: object
@@ -270,18 +437,57 @@ components:
         timestamp:
           type: string
           format: date-time
-      required:
-        - price
-        - change
-        - changePercent
-        - volume
-        - marketCap
-        - bid
-        - ask
-        - dayLow
-        - dayHigh
-        - weekHigh52
-        - weekLow52
-        - avgVolume30d
-        - sharesOut
-        - timestamp
+      required: [price, change, changePercent, volume, marketCap, bid, ask, dayLow, dayHigh, weekHigh52, weekLow52, avgVolume30d, sharesOut, timestamp]
+
+    ChatMessage:
+      type: object
+      properties:
+        role:
+          type: string
+        content:
+          type: string
+      required: [role, content]
+
+    ChatRequest:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatMessage"
+      required: [messages]
+
+    ChatResponse:
+      type: object
+      properties:
+        reply:
+          type: string
+      required: [reply]
+
+    CryptoAddress:
+      type: object
+      properties:
+        id:
+          type: integer
+        symbol:
+          type: string
+        network:
+          type: string
+        address:
+          type: string
+        label:
+          type: string
+        isActive:
+          type: boolean
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, symbol, network, address, label, isActive, updatedAt]
+
+    CryptoAddressUpdate:
+      type: object
+      properties:
+        address:
+          type: string
+        isActive:
+          type: boolean

@@ -9,7 +9,6 @@ import * as zod from 'zod';
 
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
@@ -21,12 +20,16 @@ export const HealthCheckResponse = zod.object({
  * @summary Submit an investor access request
  */
 export const CreateAccessRequestBody = zod.object({
-  "email": zod.string()
+  "email": zod.string(),
+  "name": zod.string().optional(),
+  "phone": zod.string().optional()
 })
 
 export const CreateAccessRequestResponse = zod.object({
   "id": zod.number(),
   "email": zod.string(),
+  "name": zod.string().nullish(),
+  "phone": zod.string().nullish(),
   "status": zod.string(),
   "tokenBalance": zod.number(),
   "createdAt": zod.coerce.date(),
@@ -44,12 +47,33 @@ export const ListAccessRequestsQueryParams = zod.object({
 export const ListAccessRequestsResponseItem = zod.object({
   "id": zod.number(),
   "email": zod.string(),
+  "name": zod.string().nullish(),
+  "phone": zod.string().nullish(),
   "status": zod.string(),
   "tokenBalance": zod.number(),
   "createdAt": zod.coerce.date(),
   "updatedAt": zod.coerce.date()
 })
 export const ListAccessRequestsResponse = zod.array(ListAccessRequestsResponseItem)
+
+
+/**
+ * @summary Sign in with email (approved users only)
+ */
+export const LoginAccessRequestBody = zod.object({
+  "email": zod.string()
+})
+
+export const LoginAccessRequestResponse = zod.object({
+  "id": zod.number(),
+  "email": zod.string(),
+  "name": zod.string().nullish(),
+  "phone": zod.string().nullish(),
+  "status": zod.string(),
+  "tokenBalance": zod.number(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
 
 
 /**
@@ -62,6 +86,8 @@ export const ApproveAccessRequestParams = zod.object({
 export const ApproveAccessRequestResponse = zod.object({
   "id": zod.number(),
   "email": zod.string(),
+  "name": zod.string().nullish(),
+  "phone": zod.string().nullish(),
   "status": zod.string(),
   "tokenBalance": zod.number(),
   "createdAt": zod.coerce.date(),
@@ -79,6 +105,8 @@ export const DeclineAccessRequestParams = zod.object({
 export const DeclineAccessRequestResponse = zod.object({
   "id": zod.number(),
   "email": zod.string(),
+  "name": zod.string().nullish(),
+  "phone": zod.string().nullish(),
   "status": zod.string(),
   "tokenBalance": zod.number(),
   "createdAt": zod.coerce.date(),
@@ -100,6 +128,33 @@ export const CreditAccessRequestBody = zod.object({
 export const CreditAccessRequestResponse = zod.object({
   "id": zod.number(),
   "email": zod.string(),
+  "name": zod.string().nullish(),
+  "phone": zod.string().nullish(),
+  "status": zod.string(),
+  "tokenBalance": zod.number(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Update user profile (name, email, phone)
+ */
+export const UpdateProfileParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateProfileBody = zod.object({
+  "name": zod.string().optional(),
+  "email": zod.string().optional(),
+  "phone": zod.string().optional()
+})
+
+export const UpdateProfileResponse = zod.object({
+  "id": zod.number(),
+  "email": zod.string(),
+  "name": zod.string().nullish(),
+  "phone": zod.string().nullish(),
   "status": zod.string(),
   "tokenBalance": zod.number(),
   "createdAt": zod.coerce.date(),
@@ -125,6 +180,59 @@ export const GetSpcxQuoteResponse = zod.object({
   "avgVolume30d": zod.number(),
   "sharesOut": zod.number(),
   "timestamp": zod.coerce.date()
+})
+
+
+/**
+ * @summary Send a message to the AI support bot
+ */
+export const SendSupportMessageBody = zod.object({
+  "messages": zod.array(zod.object({
+  "role": zod.string(),
+  "content": zod.string()
+}))
+})
+
+export const SendSupportMessageResponse = zod.object({
+  "reply": zod.string()
+})
+
+
+/**
+ * @summary List deposit crypto wallet addresses
+ */
+export const ListCryptoAddressesResponseItem = zod.object({
+  "id": zod.number(),
+  "symbol": zod.string(),
+  "network": zod.string(),
+  "address": zod.string(),
+  "label": zod.string(),
+  "isActive": zod.boolean(),
+  "updatedAt": zod.coerce.date()
+})
+export const ListCryptoAddressesResponse = zod.array(ListCryptoAddressesResponseItem)
+
+
+/**
+ * @summary Update a deposit address (admin)
+ */
+export const UpdateCryptoAddressParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateCryptoAddressBody = zod.object({
+  "address": zod.string().optional(),
+  "isActive": zod.boolean().optional()
+})
+
+export const UpdateCryptoAddressResponse = zod.object({
+  "id": zod.number(),
+  "symbol": zod.string(),
+  "network": zod.string(),
+  "address": zod.string(),
+  "label": zod.string(),
+  "isActive": zod.boolean(),
+  "updatedAt": zod.coerce.date()
 })
 
 

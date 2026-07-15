@@ -1,10 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowUpRight, FileText, FileBarChart, Presentation, FilePieChart, Globe, Megaphone, TrendingUp, ChevronRight } from "lucide-react";
+import { ArrowUpRight, FileText, FileBarChart, Presentation, FilePieChart, Globe, Megaphone, TrendingUp, ChevronRight, UserPlus } from "lucide-react";
 import logo from "@assets/logo_1784064009733.png";
 import moonBg from "@assets/section-f_1784066023012.webp";
-
-const MotionLink = motion(Link);
 
 export default function Home() {
   return (
@@ -19,7 +17,7 @@ export default function Home() {
           <Link href="/dashboard" className="text-xs md:text-sm font-semibold tracking-[0.18em] text-white/70 hover:text-white hover:underline underline-offset-8 decoration-white/40 transition-all">
             MARKETS
           </Link>
-          <Link href="/signin" className="text-xs md:text-sm font-semibold tracking-[0.2em] text-white/90 hover:text-white hover:underline underline-offset-8 decoration-accent transition-all">
+          <Link href="/signin" className="text-xs md:text-sm font-semibold tracking-[0.18em] text-white/70 hover:text-white hover:underline underline-offset-8 decoration-white/40 transition-all">
             SIGN IN
           </Link>
         </div>
@@ -51,18 +49,22 @@ export default function Home() {
             </h1>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <motion.button
-                whileHover={{ backgroundColor: "rgba(255, 255, 255, 1)", color: "rgba(0, 0, 0, 1)" }}
-                className="px-8 py-4 border border-white/50 text-white font-semibold tracking-[0.15em] text-xs transition-colors duration-300 flex items-center justify-center gap-2"
-              >
-                PROSPECTUS <ArrowUpRight className="w-4 h-4" />
-              </motion.button>
-              <Link href="/dashboard">
+              {/* Primary: Request Access */}
+              <Link href="/signup">
                 <motion.div
                   whileHover={{ backgroundColor: "rgba(249, 115, 22, 1)", borderColor: "rgba(249, 115, 22, 1)" }}
-                  className="px-8 py-4 border border-white/30 text-white font-semibold tracking-[0.15em] text-xs transition-colors duration-300 flex items-center justify-center gap-2 hover:border-accent group cursor-pointer"
+                  className="px-8 py-4 border border-[#f97316] text-[#f97316] font-semibold tracking-[0.15em] text-xs transition-colors duration-300 flex items-center justify-center gap-2 hover:text-black group cursor-pointer"
                 >
-                  LIVE MARKETS <TrendingUp className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  <UserPlus className="w-4 h-4 group-hover:scale-110 transition-transform" /> REQUEST ACCESS
+                </motion.div>
+              </Link>
+              {/* Secondary: Live Markets */}
+              <Link href="/dashboard">
+                <motion.div
+                  whileHover={{ backgroundColor: "rgba(255, 255, 255, 0.08)", borderColor: "rgba(255, 255, 255, 0.5)" }}
+                  className="px-8 py-4 border border-white/30 text-white/80 font-semibold tracking-[0.15em] text-xs transition-colors duration-300 flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  LIVE MARKETS <TrendingUp className="w-4 h-4" />
                 </motion.div>
               </Link>
             </div>
@@ -82,7 +84,7 @@ export default function Home() {
 
       {/* LIVE TICKER STRIP */}
       <div className="bg-zinc-950 border-y border-white/10 py-3 px-8 overflow-hidden">
-        <div className="flex items-center gap-8 text-xs font-mono text-white/50 whitespace-nowrap animate-none">
+        <div className="flex items-center gap-8 text-xs font-mono text-white/50 whitespace-nowrap">
           <span className="text-white/80 font-semibold">SPCX</span>
           <Link href="/dashboard" className="text-accent hover:underline">View Live Chart →</Link>
           <span className="text-white/30">|</span>
@@ -203,6 +205,26 @@ export default function Home() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* REQUEST ACCESS CTA BAND */}
+      <section className="py-16 px-8 md:px-16 bg-zinc-950 border-t border-white/8">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+          <div>
+            <h3 className="text-2xl md:text-3xl font-bold tracking-tighter uppercase mb-2">Ready to Invest?</h3>
+            <p className="text-white/50 text-sm max-w-md">
+              Apply for investor access to the SPCX Market platform and get real-time exposure to SpaceX.
+            </p>
+          </div>
+          <Link href="/signup">
+            <motion.div
+              whileHover={{ backgroundColor: "rgba(249, 115, 22, 1)" }}
+              className="px-10 py-4 border border-[#f97316] text-[#f97316] font-bold tracking-[0.18em] text-xs transition-colors duration-300 flex items-center gap-2 hover:text-black group cursor-pointer whitespace-nowrap"
+            >
+              <UserPlus className="w-4 h-4" /> REQUEST ACCESS
+            </motion.div>
+          </Link>
         </div>
       </section>
 

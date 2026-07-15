@@ -12,6 +12,8 @@ export interface HealthStatus {
 export interface AccessRequest {
   id: number;
   email: string;
+  name?: string | null;
+  phone?: string | null;
   status: string;
   tokenBalance: number;
   createdAt: string;
@@ -20,6 +22,23 @@ export interface AccessRequest {
 
 export interface AccessRequestInput {
   email: string;
+  name?: string;
+  phone?: string;
+}
+
+export interface LoginInput {
+  email: string;
+}
+
+export interface LoginErrorResponse {
+  error: string;
+  status: string;
+}
+
+export interface ProfileUpdateInput {
+  name?: string;
+  email?: string;
+  phone?: string;
 }
 
 export interface CreditInput {
@@ -45,6 +64,34 @@ export interface MarketQuote {
   avgVolume30d: number;
   sharesOut: number;
   timestamp: string;
+}
+
+export interface ChatMessage {
+  role: string;
+  content: string;
+}
+
+export interface ChatRequest {
+  messages: ChatMessage[];
+}
+
+export interface ChatResponse {
+  reply: string;
+}
+
+export interface CryptoAddress {
+  id: number;
+  symbol: string;
+  network: string;
+  address: string;
+  label: string;
+  isActive: boolean;
+  updatedAt: string;
+}
+
+export interface CryptoAddressUpdate {
+  address?: string;
+  isActive?: boolean;
 }
 
 export type ListAccessRequestsParams = {

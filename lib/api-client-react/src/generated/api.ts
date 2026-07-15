@@ -22,11 +22,18 @@ import type {
 import type {
   AccessRequest,
   AccessRequestInput,
+  ChatRequest,
+  ChatResponse,
   CreditInput,
+  CryptoAddress,
+  CryptoAddressUpdate,
   ErrorResponse,
   HealthStatus,
   ListAccessRequestsParams,
-  MarketQuote
+  LoginErrorResponse,
+  LoginInput,
+  MarketQuote,
+  ProfileUpdateInput
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -65,7 +72,6 @@ export const getHealthCheckUrl = () => {
 }
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const healthCheck = async ( options?: RequestInit): Promise<HealthStatus> => {
@@ -289,6 +295,77 @@ export function useListAccessRequests<TData = Awaited<ReturnType<typeof listAcce
 
 
 
+export const getLoginAccessRequestUrl = () => {
+
+
+
+
+  return `/api/access-requests/login`
+}
+
+/**
+ * @summary Sign in with email (approved users only)
+ */
+export const loginAccessRequest = async (loginInput: LoginInput, options?: RequestInit): Promise<AccessRequest> => {
+
+  return customFetch<AccessRequest>(getLoginAccessRequestUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(loginInput)
+  }
+);}
+
+
+
+
+
+export const getLoginAccessRequestMutationOptions = <TError = ErrorType<LoginErrorResponse | ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof loginAccessRequest>>, TError,{data: BodyType<LoginInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof loginAccessRequest>>, TError,{data: BodyType<LoginInput>}, TContext> => {
+
+const mutationKey = ['loginAccessRequest'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof loginAccessRequest>>, {data: BodyType<LoginInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  loginAccessRequest(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type LoginAccessRequestMutationResult = NonNullable<Awaited<ReturnType<typeof loginAccessRequest>>>
+    export type LoginAccessRequestMutationBody = BodyType<LoginInput>
+    export type LoginAccessRequestMutationError = ErrorType<LoginErrorResponse | ErrorResponse>
+
+    /**
+ * @summary Sign in with email (approved users only)
+ */
+export const useLoginAccessRequest = <TError = ErrorType<LoginErrorResponse | ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof loginAccessRequest>>, TError,{data: BodyType<LoginInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof loginAccessRequest>>,
+        TError,
+        {data: BodyType<LoginInput>},
+        TContext
+      > => {
+      return useMutation(getLoginAccessRequestMutationOptions(options));
+    }
+
 export const getApproveAccessRequestUrl = (id: number,) => {
 
 
@@ -503,6 +580,78 @@ export const useCreditAccessRequest = <TError = ErrorType<ErrorResponse>,
       return useMutation(getCreditAccessRequestMutationOptions(options));
     }
 
+export const getUpdateProfileUrl = (id: number,) => {
+
+
+
+
+  return `/api/access-requests/${id}/profile`
+}
+
+/**
+ * @summary Update user profile (name, email, phone)
+ */
+export const updateProfile = async (id: number,
+    profileUpdateInput: ProfileUpdateInput, options?: RequestInit): Promise<AccessRequest> => {
+
+  return customFetch<AccessRequest>(getUpdateProfileUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(profileUpdateInput)
+  }
+);}
+
+
+
+
+
+export const getUpdateProfileMutationOptions = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateProfile>>, TError,{id: number;data: BodyType<ProfileUpdateInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateProfile>>, TError,{id: number;data: BodyType<ProfileUpdateInput>}, TContext> => {
+
+const mutationKey = ['updateProfile'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateProfile>>, {id: number;data: BodyType<ProfileUpdateInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateProfile(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateProfileMutationResult = NonNullable<Awaited<ReturnType<typeof updateProfile>>>
+    export type UpdateProfileMutationBody = BodyType<ProfileUpdateInput>
+    export type UpdateProfileMutationError = ErrorType<ErrorResponse>
+
+    /**
+ * @summary Update user profile (name, email, phone)
+ */
+export const useUpdateProfile = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateProfile>>, TError,{id: number;data: BodyType<ProfileUpdateInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateProfile>>,
+        TError,
+        {id: number;data: BodyType<ProfileUpdateInput>},
+        TContext
+      > => {
+      return useMutation(getUpdateProfileMutationOptions(options));
+    }
+
 export const getGetSpcxQuoteUrl = () => {
 
 
@@ -579,4 +728,224 @@ export function useGetSpcxQuote<TData = Awaited<ReturnType<typeof getSpcxQuote>>
 
 
 
+
+export const getSendSupportMessageUrl = () => {
+
+
+
+
+  return `/api/support/chat`
+}
+
+/**
+ * @summary Send a message to the AI support bot
+ */
+export const sendSupportMessage = async (chatRequest: ChatRequest, options?: RequestInit): Promise<ChatResponse> => {
+
+  return customFetch<ChatResponse>(getSendSupportMessageUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(chatRequest)
+  }
+);}
+
+
+
+
+
+export const getSendSupportMessageMutationOptions = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendSupportMessage>>, TError,{data: BodyType<ChatRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof sendSupportMessage>>, TError,{data: BodyType<ChatRequest>}, TContext> => {
+
+const mutationKey = ['sendSupportMessage'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof sendSupportMessage>>, {data: BodyType<ChatRequest>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  sendSupportMessage(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SendSupportMessageMutationResult = NonNullable<Awaited<ReturnType<typeof sendSupportMessage>>>
+    export type SendSupportMessageMutationBody = BodyType<ChatRequest>
+    export type SendSupportMessageMutationError = ErrorType<ErrorResponse>
+
+    /**
+ * @summary Send a message to the AI support bot
+ */
+export const useSendSupportMessage = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendSupportMessage>>, TError,{data: BodyType<ChatRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof sendSupportMessage>>,
+        TError,
+        {data: BodyType<ChatRequest>},
+        TContext
+      > => {
+      return useMutation(getSendSupportMessageMutationOptions(options));
+    }
+
+export const getListCryptoAddressesUrl = () => {
+
+
+
+
+  return `/api/crypto-addresses`
+}
+
+/**
+ * @summary List deposit crypto wallet addresses
+ */
+export const listCryptoAddresses = async ( options?: RequestInit): Promise<CryptoAddress[]> => {
+
+  return customFetch<CryptoAddress[]>(getListCryptoAddressesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListCryptoAddressesQueryKey = () => {
+    return [
+    `/api/crypto-addresses`
+    ] as const;
+    }
+
+
+export const getListCryptoAddressesQueryOptions = <TData = Awaited<ReturnType<typeof listCryptoAddresses>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCryptoAddresses>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListCryptoAddressesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCryptoAddresses>>> = ({ signal }) => listCryptoAddresses({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCryptoAddresses>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListCryptoAddressesQueryResult = NonNullable<Awaited<ReturnType<typeof listCryptoAddresses>>>
+export type ListCryptoAddressesQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List deposit crypto wallet addresses
+ */
+
+export function useListCryptoAddresses<TData = Awaited<ReturnType<typeof listCryptoAddresses>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCryptoAddresses>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListCryptoAddressesQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getUpdateCryptoAddressUrl = (id: number,) => {
+
+
+
+
+  return `/api/crypto-addresses/${id}`
+}
+
+/**
+ * @summary Update a deposit address (admin)
+ */
+export const updateCryptoAddress = async (id: number,
+    cryptoAddressUpdate: CryptoAddressUpdate, options?: RequestInit): Promise<CryptoAddress> => {
+
+  return customFetch<CryptoAddress>(getUpdateCryptoAddressUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(cryptoAddressUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateCryptoAddressMutationOptions = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateCryptoAddress>>, TError,{id: number;data: BodyType<CryptoAddressUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateCryptoAddress>>, TError,{id: number;data: BodyType<CryptoAddressUpdate>}, TContext> => {
+
+const mutationKey = ['updateCryptoAddress'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateCryptoAddress>>, {id: number;data: BodyType<CryptoAddressUpdate>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateCryptoAddress(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateCryptoAddressMutationResult = NonNullable<Awaited<ReturnType<typeof updateCryptoAddress>>>
+    export type UpdateCryptoAddressMutationBody = BodyType<CryptoAddressUpdate>
+    export type UpdateCryptoAddressMutationError = ErrorType<ErrorResponse>
+
+    /**
+ * @summary Update a deposit address (admin)
+ */
+export const useUpdateCryptoAddress = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateCryptoAddress>>, TError,{id: number;data: BodyType<CryptoAddressUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateCryptoAddress>>,
+        TError,
+        {id: number;data: BodyType<CryptoAddressUpdate>},
+        TContext
+      > => {
+      return useMutation(getUpdateCryptoAddressMutationOptions(options));
+    }
 

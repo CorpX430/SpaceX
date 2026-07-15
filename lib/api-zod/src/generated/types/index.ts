@@ -8,8 +8,16 @@
 
 export * from './accessRequest';
 export * from './accessRequestInput';
+export * from './chatMessage';
+export * from './chatRequest';
+export * from './chatResponse';
 export * from './creditInput';
+export * from './cryptoAddress';
+export * from './cryptoAddressUpdate';
 export * from './errorResponse';
 export * from './healthStatus';
 export * from './listAccessRequestsParams';
+export * from './loginErrorResponse';
+export * from './loginInput';
 export * from './marketQuote';
+export * from './profileUpdateInput';

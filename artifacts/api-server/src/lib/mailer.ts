@@ -11,8 +11,9 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-export async function sendApprovalEmail(email: string): Promise<void> {
+export async function sendApprovalEmail(email: string, name?: string): Promise<void> {
   const from = process.env.SMTP_FROM ?? process.env.SMTP_USER;
+  const greeting = name ? `Hello, ${name}` : "Hello";
 
   try {
     await transporter.sendMail({
@@ -50,8 +51,15 @@ export async function sendApprovalEmail(email: string): Promise<void> {
 
                   <!-- Headline -->
                   <tr>
-                    <td align="center" style="padding-bottom:24px;">
+                    <td align="center" style="padding-bottom:16px;">
                       <h1 style="color:#fff;font-size:32px;font-weight:800;letter-spacing:4px;margin:0;text-transform:uppercase;">ACCESS APPROVED</h1>
+                    </td>
+                  </tr>
+
+                  <!-- Greeting -->
+                  <tr>
+                    <td align="center" style="padding-bottom:8px;">
+                      <p style="color:#ccc;font-size:16px;margin:0;">${greeting} 👋</p>
                     </td>
                   </tr>
 
@@ -60,7 +68,8 @@ export async function sendApprovalEmail(email: string): Promise<void> {
                     <td align="center" style="padding-bottom:40px;">
                       <p style="color:#aaa;font-size:15px;line-height:1.8;margin:0;max-width:480px;">
                         Your investor access request for <strong style="color:#fff;">${email}</strong> has been approved.
-                        You can now sign in to your SPCX Market brokerage account.
+                        You can now sign in to your SPCX Market brokerage account and access live market data,
+                        portfolio management, and investor resources.
                       </p>
                     </td>
                   </tr>
@@ -71,6 +80,25 @@ export async function sendApprovalEmail(email: string): Promise<void> {
                       <a href="https://spcxipo.live/signin" style="display:inline-block;background:transparent;border:1px solid #f97316;color:#f97316;font-size:12px;font-weight:700;letter-spacing:3px;padding:14px 36px;text-decoration:none;text-transform:uppercase;">
                         SIGN IN NOW →
                       </a>
+                    </td>
+                  </tr>
+
+                  <!-- What's next box -->
+                  <tr>
+                    <td style="padding-bottom:40px;">
+                      <table width="100%" cellpadding="0" cellspacing="0" style="background:#111;border:1px solid #222;">
+                        <tr>
+                          <td style="padding:24px;">
+                            <p style="color:#f97316;font-size:10px;letter-spacing:3px;text-transform:uppercase;margin:0 0 12px 0;">WHAT'S NEXT</p>
+                            <p style="color:#ccc;font-size:13px;line-height:1.8;margin:0;">
+                              ① Sign in with your email at <a href="https://spcxipo.live/signin" style="color:#f97316;text-decoration:none;">spcxipo.live/signin</a><br>
+                              ② Add a passkey for fast, secure access<br>
+                              ③ View live SPCX market data on your dashboard<br>
+                              ④ Deposit funds to start investing
+                            </p>
+                          </td>
+                        </tr>
+                      </table>
                     </td>
                   </tr>
 

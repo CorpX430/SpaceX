@@ -1,13 +1,13 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { Link } from 'wouter';
 import { useGetSpcxQuote } from '@workspace/api-client-react';
-import { TrendingUp, TrendingDown, Activity, Wifi } from 'lucide-react';
+import { TrendingUp, TrendingDown, Activity, Wifi, Coins, LogOut } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
 import logo from '@assets/logo_1784064009733.png';
 
 const TIMEFRAMES = ['Live', '1D', '1W', '1M', '3M', '1Y', '5Y'] as const;
 type Timeframe = typeof TIMEFRAMES[number];
 
-// Seed the initial history with realistic noise around the open price
 function seedHistory(basePrice: number, count: number): number[] {
   const history: number[] = [];
   let p = basePrice;
@@ -36,12 +36,12 @@ export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<Timeframe>('Live');
   const [priceHistory, setPriceHistory] = useState<number[]>(() => seedHistory(147.62, 80));
   const prevPriceRef = useRef<number>(147.62);
+  const { user, logout } = useAuth();
 
   const { data: quote, isLoading } = useGetSpcxQuote({
     query: { refetchInterval: 5000, staleTime: 0 },
   });
 
-  // Append new price to chart history whenever quote updates
   useEffect(() => {
     if (quote?.price && quote.price !== prevPriceRef.current) {
       prevPriceRef.current = quote.price;
@@ -66,7 +66,6 @@ export default function Dashboard() {
       .join(' ');
   }, [priceHistory]);
 
-  // Gradient area points (close the path at the bottom)
   const areaPoints = useMemo(() => {
     if (!chartPoints) return '';
     const last = priceHistory[priceHistory.length - 1];
@@ -84,7 +83,10 @@ export default function Dashboard() {
   const changePercent = quote?.changePercent ?? 0;
   const isPositive = change >= 0;
   const lineColor = isPositive ? '#22c55e' : '#ef4444';
-  const glowColor = isPositive ? 'rgba(34,197,94,0.25)' : 'rgba(239,68,68,0.25)';
+
+  // Portfolio value = tokens × price
+  const tokenBalance = user?.tokenBalance ?? 0;
+  const portfolioValue = tokenBalance * price;
 
   const stats = [
     { label: '24h Vol', value: quote ? formatVol(quote.volume) : '25.69M' },
@@ -102,7 +104,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-[100dvh] w-full bg-[#09090b] text-white font-sans">
 
-      {/* ── Navbar ────────────────────────────────────────────────────────── */}
+      {/* ── Navbar ─────────────────────────────────────────────────── */}
       <nav className="sticky top-0 z-30 border-b border-white/8 bg-black/70 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -117,15 +119,72 @@ export default function Dashboard() {
             LIVE
             <span className="text-white/20 ml-2">NASDAQ</span>
           </div>
-          <Link href="/admin" className="text-[11px] font-mono tracking-widest text-white/30 hover:text-white/70 transition-colors">
-            ADMIN →
-          </Link>
+          {/* User actions — no admin link visible here */}
+          <div className="flex items-center gap-3">
+            {user ? (
+              <>
+                <Link href="/settings">
+                  <span className="text-[11px] font-mono tracking-widest text-white/50 hover:text-white/90 transition-colors cursor-pointer hidden sm:block">
+                    {user.name ?? user.email.split('@')[0]}
+                  </span>
+                </Link>
+                <button
+                  onClick={logout}
+                  className="text-white/30 hover:text-white/70 transition-colors"
+                  title="Sign out"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </>
+            ) : (
+              <Link href="/signin" className="text-[11px] font-mono tracking-widest text-white/30 hover:text-white/70 transition-colors">
+                SIGN IN →
+              </Link>
+            )}
+          </div>
         </div>
       </nav>
 
-      <div className="max-w-5xl mx-auto px-5 py-6 space-y-8">
+      <div className="max-w-5xl mx-auto px-5 py-6 space-y-6">
 
-        {/* ── Ticker Header ─────────────────────────────────────────────── */}
+        {/* ── Portfolio Card ──────────────────────────────────────── */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="sm:col-span-2 bg-zinc-950 border border-white/8 rounded-xl p-5">
+            <div className="flex items-center justify-between mb-1">
+              <p className="text-[10px] font-bold tracking-widest uppercase text-white/35">
+                {user ? `${user.name ?? user.email}'s Portfolio` : 'My Portfolio'}
+              </p>
+              {!user && (
+                <Link href="/signin">
+                  <span className="text-[10px] text-[#f97316] hover:underline cursor-pointer">Sign in to view</span>
+                </Link>
+              )}
+            </div>
+            <div className="text-4xl font-bold tabular-nums tracking-tight">
+              ${portfolioValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            </div>
+            <div className="flex items-center gap-3 mt-2">
+              <div className="flex items-center gap-1.5 text-xs text-white/40">
+                <Coins className="w-3 h-3 text-[#f97316]" />
+                <span className="font-mono">{tokenBalance.toLocaleString()} SPCX</span>
+              </div>
+              {tokenBalance === 0 && (
+                <Link href="/deposit">
+                  <span className="text-[10px] font-bold tracking-widest uppercase text-[#f97316]/70 hover:text-[#f97316] transition-colors border border-[#f97316]/30 px-2 py-0.5 cursor-pointer">
+                    + Deposit
+                  </span>
+                </Link>
+              )}
+            </div>
+          </div>
+          <div className="bg-zinc-950 border border-white/8 rounded-xl p-5 flex flex-col justify-between">
+            <p className="text-[10px] font-bold tracking-widest uppercase text-white/35 mb-1">Cost Basis</p>
+            <div className="text-2xl font-bold tabular-nums">$0.00</div>
+            <p className="text-xs text-white/25 mt-1">No positions held</p>
+          </div>
+        </div>
+
+        {/* ── Ticker Header ──────────────────────────────────────── */}
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span className="text-sm font-bold tracking-widest text-white">SPCX</span>
@@ -146,7 +205,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* ── Timeframe Tabs ────────────────────────────────────────────── */}
+        {/* ── Timeframe Tabs ──────────────────────────────────────── */}
         <div className="border-b border-white/8 overflow-x-auto">
           <div className="flex gap-1 min-w-max pb-0">
             {TIMEFRAMES.map((tf) => (
@@ -172,7 +231,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* ── Chart ─────────────────────────────────────────────────────── */}
+        {/* ── Chart ─────────────────────────────────────────────── */}
         <div className="relative rounded-xl overflow-hidden border border-white/8 bg-zinc-950">
           <svg
             viewBox="0 0 1000 260"
@@ -193,13 +252,7 @@ export default function Dashboard() {
                 </feMerge>
               </filter>
             </defs>
-
-            {/* Area fill */}
-            {areaPoints && (
-              <polygon points={areaPoints} fill="url(#areaGrad)" />
-            )}
-
-            {/* Chart line */}
+            {areaPoints && <polygon points={areaPoints} fill="url(#areaGrad)" />}
             {chartPoints && (
               <polyline
                 points={chartPoints}
@@ -212,12 +265,10 @@ export default function Dashboard() {
               />
             )}
           </svg>
-
-          {/* Bottom fade */}
           <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-zinc-950 to-transparent pointer-events-none"></div>
         </div>
 
-        {/* ── Key Market Stats ──────────────────────────────────────────── */}
+        {/* ── Key Market Stats ─────────────────────────────────── */}
         <div>
           <h2 className="text-sm font-semibold tracking-widest uppercase text-white/60 mb-4">Key Market Stats</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
@@ -230,15 +281,15 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* ── About SPCX Token ──────────────────────────────────────────── */}
+        {/* ── About SPCX Token ─────────────────────────────────── */}
         <div className="border border-white/8 bg-zinc-950/50 rounded-xl p-6">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
               <h3 className="text-sm font-semibold tracking-widest uppercase text-white/60 mb-2">About SPCX</h3>
               <p className="text-white/80 text-sm leading-relaxed max-w-2xl">
-                SPCX is the tokenized equity instrument for Space Exploration Technologies Corp. (SpaceX), 
-                offered exclusively through the SPCX Investor Relations platform. Token holders receive 
-                fractional economic exposure to SpaceX's valuation, including Starlink revenues, 
+                SPCX is the tokenized equity instrument for Space Exploration Technologies Corp. (SpaceX),
+                offered exclusively through the SPCX Investor Relations platform. Token holders receive
+                fractional economic exposure to SpaceX's valuation, including Starlink revenues,
                 launch services, and future Starship commercialization.
               </p>
             </div>
@@ -250,7 +301,6 @@ export default function Dashboard() {
             </div>
           </div>
 
-          {/* Live pulse footer */}
           <div className="mt-6 pt-4 border-t border-white/8 flex items-center justify-between text-[10px] text-white/30">
             <div className="flex items-center gap-2">
               <Wifi className="w-3 h-3" />
@@ -264,7 +314,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* ── Footer ────────────────────────────────────────────────────── */}
+        {/* ── Footer ──────────────────────────────────────────── */}
         <div className="pt-2 pb-8 border-t border-white/8 flex items-center justify-between text-[10px] text-white/25 font-mono">
           <span>© {new Date().getFullYear()} SPCX Market</span>
           <span>INVESTOR USE ONLY · NOT FDIC INSURED</span>

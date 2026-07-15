@@ -8,4 +8,6 @@
 
 export interface AccessRequestInput {
   email: string;
+  name?: string;
+  phone?: string;
 }
